@@ -43,7 +43,9 @@ def api_json(url, data=None, headers=None, timeout=30):
         body = json.dumps(data).encode()
     else:
         body = None
-    req = urllib.request.Request(url, data=body, headers=headers or {})
+    merged = {"User-Agent": "linkresan-status/1.0 (uptime monitor; github.com/LinkResan/status)"}
+    merged.update(headers or {})
+    req = urllib.request.Request(url, data=body, headers=merged)
     with urllib.request.urlopen(req, timeout=timeout) as response:
         return json.loads(response.read().decode())
 
