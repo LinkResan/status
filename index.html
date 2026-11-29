@@ -124,10 +124,10 @@
   </div>
 
   <div class="stats">
-    <div class="stat"><span>آپتایم ۲۴ ساعت</span><b id="u24">—</b><span class="sub">Uptime 24h</span></div>
-    <div class="stat"><span>آپتایم ۷ روز</span><b id="u7">—</b><span class="sub">Uptime 7d</span></div>
-    <div class="stat"><span>آپتایم ۳۰ روز</span><b id="u30">—</b><span class="sub">Uptime 30d</span></div>
-    <div class="stat"><span>میانگین پاسخ</span><b id="avgMs">—</b><span class="sub">Response time</span></div>
+    <div class="stat"><span>آپتایم سایت ۲۴ ساعت</span><b id="u24">—</b><span class="sub">Website · last 24h</span></div>
+    <div class="stat"><span>آپتایم API ۲۴ ساعت</span><b id="u7">—</b><span class="sub">API · last 24h</span></div>
+    <div class="stat"><span>دسترسی از ایران ۲۴ ساعت</span><b id="u30">—</b><span class="sub">Iran nodes · last 24h</span></div>
+    <div class="stat"><span>میانگین پاسخ سایت</span><b id="avgMs">—</b><span class="sub">Response time</span></div>
   </div>
 
   <h2 class="sec">سرویس‌ها <small>COMPONENTS</small></h2>
@@ -162,18 +162,20 @@
       return new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Tehran" }).format(new Date(iso));
     } catch { return iso; }
   }
-  function uptimePct(days) {
-    // compute from daily aggregates + today's 5-min checks
-    let n = 0, fails = 0;
-    const today = new Date().toISOString().slice(0, 10);
+  function compUptime(comp, days) {
+    // per-component uptime over the given window (from daily tallies)
+    let ok = 0, fail = 0;
+    const cutoff = cutoffDate(days);
     for (const [day, stat] of Object.entries(window.__daily || {})) {
-      if (day >= cutoffDate(days)) {
-        n += stat.n; fails += stat.fails;
+      if (day < cutoff) continue;
+      if (typeof stat[comp + "_ok"] === "number") {
+        ok += stat[comp + "_ok"]; fail += stat[comp + "_fail"] || 0;
+      } else if (comp === "site") {
+        ok += (stat.n || 0) - (stat.fails || 0); fail += stat.fails || 0;
       }
     }
-    // today's remaining checks live in checks[] too (already counted via daily), fine
-    if (!n) return null;
-    return (100 * (n - fails) / n);
+    if (!ok && !fail) return null;
+    return (100 * ok / (ok + fail));
   }
   function cutoffDate(days) {
     const d = new Date(Date.now() - days * 86400000);
@@ -304,13 +306,13 @@
       renderSpark(checks);
       $("lastCheck").textContent = latest ? faDate(latest.iso) : "—";
       const now = Date.now();
-      const u = (days) => {
-        const pct = uptimePct(days);
+      const u = (comp) => {
+        const pct = compUptime(comp, 1);
         return pct === null ? "—" : FA.format(Math.round(pct * 10) / 10) + "٪";
       };
-      $("u24").textContent = u(1);
-      $("u7").textContent = u(7);
-      $("u30").textContent = u(30);
+      $("u24").textContent = u("site");
+      $("u7").textContent = u("api");
+      $("u30").textContent = u("iran");
       const recent = checks.filter(c => c.site && c.site.ok).slice(-12);
       const avg = recent.length ? Math.round(recent.reduce((s, c) => s + c.site.ms, 0) / recent.length) : null;
       $("avgMs").textContent = avg ? FA.format(avg) + " م‌ث" : "—";

@@ -160,16 +160,23 @@ def record_results(results):
 
     day = entry["iso"][:10]
     daily = data.get("daily", {})
-    day_stats = daily.get(day, {"n": 0, "fails": 0, "ms": 0, "iran": {"n": 0, "fails": 0}})
+    day_stats = daily.get(day) or {
+        "n": 0, "ms": 0,
+        "site_ok": 0, "site_fail": 0,
+        "en_ok": 0, "en_fail": 0,
+        "api_ok": 0, "api_fail": 0,
+        "redirect_ok": 0, "redirect_fail": 0,
+        "iran_ok": 0, "iran_fail": 0,
+    }
     day_stats["n"] += 1
-    components = [entry["site"], entry["api"], entry["redirect"]]
-    if any(c.get("ok") is False for c in components):
-        day_stats["fails"] += 1
     day_stats["ms"] = (day_stats["ms"] * (day_stats["n"] - 1) + entry["site"]["ms"]) // day_stats["n"]
-    if entry["iran"].get("ok") is not None:
-        day_stats["iran"]["n"] += 1
-        if entry["iran"].get("ok") is False or entry["iran"].get("okCount", 0) == 0:
-            day_stats["iran"]["fails"] += 1
+    # per-component daily tallies (the header cards show WEBSITE uptime; the
+    # API/redirect state stays visible in the component list + incidents)
+    for key in ("site", "en", "api", "redirect"):
+        ok = entry[key].get("ok") is True
+        day_stats[f"{key}_ok" if ok else f"{key}_fail"] += 1
+    iran_ok = entry["iran"].get("okCount", 0) > 0
+    day_stats["iran_ok" if iran_ok else "iran_fail"] += 1
     daily[day] = day_stats
     # prune days
     for stale in list(daily.keys())[:-DAY_KEEP]:
