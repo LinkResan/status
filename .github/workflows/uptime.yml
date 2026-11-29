@@ -1,0 +1,58 @@
+# LinkResan Uptime Monitor — runs every 5 minutes.
+#
+# Founder request (2026-11-29, "بسیار حیاتی و طلایی"): the site must never be
+# down, and the founder must be able to see uptime at any moment. This
+# workflow checks linkresan.ir from GitHub's runner AND from five Iranian
+# vantage points (via check-host.org), records history into data/uptime.json,
+# and opens/updates/closes a public "incident" issue that the status page
+# renders as the incident timeline. The status page itself is hosted on
+# GitHub Pages, so it keeps working even when linkresan.ir is unreachable.
+#
+# How each component is judged:
+#   website   → https://linkresan.ir/ returns HTTP 200 with the brand marker
+#   english  → https://linkresan.ir/en returns HTTP 200
+#   api      → https://linkresan-api.onrender.com/api/health returns success
+#   redirect → an unknown short code must return a REAL 404 (the backend's
+#              soft-404 contract); a 503 means the redirect path/backend is
+#              down — exactly how the 2026-11-29 backend suspension appeared
+#   iran     → check-host.org HTTP check from ir2/ir4/ir5/ir7/ir8 nodes
+
+name: Uptime Check
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: uptime-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout status repo
+        uses: actions/checkout@v4
+
+      - name: Run uptime checks (site + API + redirect + Iran nodes)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CI: "true"
+        run: python3 scripts/uptime_check.py
+
+      - name: Commit history (data only)
+        run: |
+          git config user.name "linkresan-status-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/uptime.json
+          if git diff --cached --quiet; then
+            echo "no history change to commit"
+          else
+            git commit -m "uptime: $(date -u +%Y-%m-%dT%H:%M)Z check"
+            git push
+          fi

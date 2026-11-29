@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وضعیت سرویس‌های لینک‌رسان | LinkResan Status</title>
+<meta name="description" content="پایش زنده وضعیت سایت و سرویس‌های لینک‌رسان — بررسی هر ۵ دقیقه از نقاط مختلف ایران و جهان. LinkResan uptime status page.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9,17H7A5,5 0,0,1 7,7h2'/%3E%3Cpath d='M15,7h2a5,5 0,0,1 0,10h-2'/%3E%3Cpath d='M8,12L16,12'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: #121a33;
+    --card2: #0e152b;
+    --border: #232f52;
+    --text: #e8edf9;
+    --muted: #93a0c2;
+    --blue: #2563eb;
+    --blue-soft: #3b82f6;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Vazirmatn, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #16224a 0%, var(--bg) 55%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header.site { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 26px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+  .brand svg { width: 30px; height: 30px; }
+  .brand strong { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+  .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+  .last { color: var(--muted); font-size: 12px; text-align: left; }
+  .last b { color: var(--text); font-weight: 700; }
+
+  .banner { border-radius: 18px; padding: 22px 24px; display: flex; align-items: center; gap: 16px; border: 1px solid var(--border); margin-bottom: 22px; background: var(--card); }
+  .banner .dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; box-shadow: 0 0 0 5px rgba(255,255,255,.04); }
+  .banner.ok .dot { background: var(--ok); animation: pulse 2s infinite; }
+  .banner.partial .dot { background: var(--warn); animation: pulse 1.2s infinite; }
+  .banner.bad .dot { background: var(--bad); animation: pulse 0.8s infinite; }
+  .banner h1 { font-size: 18px; font-weight: 800; }
+  .banner.ok h1 { color: #4ade80; }
+  .banner.partial h1 { color: #fbbf24; }
+  .banner.bad h1 { color: #f87171; }
+  .banner p { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .45 } }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; }
+  .stat { background: var(--card2); border: 1px solid var(--border); border-radius: 16px; padding: 16px; text-align: center; }
+  .stat b { display: block; font-size: 22px; font-weight: 800; margin-top: 2px; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .stat .sub { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; }
+
+  h2.sec { font-size: 15px; font-weight: 800; color: var(--text); margin: 26px 0 12px; display: flex; align-items: center; gap: 8px; }
+  h2.sec small { color: var(--muted); font-weight: 400; font-size: 11px; }
+
+  .components { display: grid; gap: 10px; }
+  .component { display: flex; align-items: center; gap: 14px; background: var(--card2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; }
+  .component .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .component .status-dot.ok { background: var(--ok); }
+  .component .status-dot.bad { background: var(--bad); }
+  .component .status-dot.warn { background: var(--warn); }
+  .component .name { flex: 1; min-width: 0; }
+  .component .name b { display: block; font-size: 14px; font-weight: 700; }
+  .component .name span { color: var(--muted); font-size: 11.5px; }
+  .component .meta { display: flex; gap: 14px; align-items: center; flex-shrink: 0; }
+  .component .meta .pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(147,160,194,.12); color: var(--muted); }
+  .component .meta .pill.up { background: rgba(34,197,94,.14); color: #4ade80; }
+  .component .meta .pill.down { background: rgba(239,68,68,.14); color: #f87171; }
+
+  .spark { background: var(--card2); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+  .spark svg { width: 100%; height: 90px; display: block; }
+  .spark .caption { color: var(--muted); font-size: 11px; margin-top: 8px; display: flex; justify-content: space-between; }
+
+  .incident { background: var(--card2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; margin-bottom: 10px; }
+  .incident .head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .incident .head b { font-size: 14px; }
+  .incident .badge { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .incident .badge.open { background: rgba(239,68,68,.15); color: #f87171; }
+  .incident .badge.closed { background: rgba(34,197,94,.14); color: #4ade80; }
+  .incident time { color: var(--muted); font-size: 11.5px; margin-inline-start: auto; }
+  .incident p { color: var(--muted); font-size: 12.5px; margin-top: 8px; white-space: pre-wrap; line-height: 1.9; }
+  .none { color: var(--muted); font-size: 13px; background: var(--card2); border: 1px dashed var(--border); border-radius: 16px; padding: 18px; text-align: center; }
+
+  footer.site { margin-top: 34px; color: var(--muted); font-size: 11.5px; text-align: center; line-height: 2; }
+  footer.site a { color: var(--blue-soft); text-decoration: none; }
+  .skel { height: 84px; border-radius: 16px; background: linear-gradient(90deg, var(--card2) 25%, #182145 50%, var(--card2) 75%); background-size: 200% 100%; animation: shine 1.4s infinite; border: 1px solid var(--border); }
+  @keyframes shine { to { background-position: -200% 0 } }
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .component .meta .pill { display: none; }
+    .last { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="https://linkresan.ir/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9,17H7A5,5 0,0,1 7,7h2"/><path d="M15,7h2a5,5 0,0,1 0,10h-2"/><path d="M8,12L16,12"/>
+      </svg>
+      <span>
+        <strong>وضعیت لینک‌رسان</strong>
+        <small>LinkResan Status — linkresan.ir</small>
+      </span>
+    </a>
+    <div class="last">آخرین بررسی: <b id="lastCheck">…</b><br><span id="nextRefresh"></span></div>
+  </header>
+
+  <div class="banner ok" id="banner">
+    <span class="dot"></span>
+    <div>
+      <h1 id="bannerTitle">در حال دریافت وضعیت…</h1>
+      <p id="bannerText">بررسی وضعیت سرویس‌ها، لطفاً چند لحظه صبر کنید.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><span>آپتایم ۲۴ ساعت</span><b id="u24">—</b><span class="sub">Uptime 24h</span></div>
+    <div class="stat"><span>آپتایم ۷ روز</span><b id="u7">—</b><span class="sub">Uptime 7d</span></div>
+    <div class="stat"><span>آپتایم ۳۰ روز</span><b id="u30">—</b><span class="sub">Uptime 30d</span></div>
+    <div class="stat"><span>میانگین پاسخ</span><b id="avgMs">—</b><span class="sub">Response time</span></div>
+  </div>
+
+  <h2 class="sec">سرویس‌ها <small>COMPONENTS</small></h2>
+  <div class="components" id="components">
+    <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+  </div>
+
+  <h2 class="sec">زمان پاسخ سایت <small>RESPONSE TIME — last 48h</small></h2>
+  <div class="spark">
+    <svg id="sparkSvg" viewBox="0 0 600 90" preserveAspectRatio="none"></svg>
+    <div class="caption"><span>۴۸ ساعت گذشته</span><span id="sparkMeta">—</span></div>
+  </div>
+
+  <h2 class="sec">رخدادها <small>INCIDENTS</small></h2>
+  <div id="incidents"><div class="skel"></div></div>
+
+  <footer class="site">
+    بررسی خودکار هر ۵ دقیقه از نقاط جهان و ۵ نقطه داخل ایران (اصفهان، شیراز، تهران)<br>
+    این صفحه روی GitHub Pages میزبانی می‌شود تا حتی در صورت قطعی خود سایت در دسترس بماند ·
+    <a href="https://github.com/LinkResan/status" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://linkresan.ir/" target="_blank" rel="noopener">linkresan.ir</a>
+  </footer>
+</div>
+
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const FA = new Intl.NumberFormat("fa-IR");
+
+  function faDate(iso) {
+    try {
+      return new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Tehran" }).format(new Date(iso));
+    } catch { return iso; }
+  }
+  function uptimePct(days) {
+    // compute from daily aggregates + today's 5-min checks
+    let n = 0, fails = 0;
+    const today = new Date().toISOString().slice(0, 10);
+    for (const [day, stat] of Object.entries(window.__daily || {})) {
+      if (day >= cutoffDate(days)) {
+        n += stat.n; fails += stat.fails;
+      }
+    }
+    // today's remaining checks live in checks[] too (already counted via daily), fine
+    if (!n) return null;
+    return (100 * (n - fails) / n);
+  }
+  function cutoffDate(days) {
+    const d = new Date(Date.now() - days * 86400000);
+    return d.toISOString().slice(0, 10);
+  }
+  function renderSpark(checks) {
+    const svg = $("sparkSvg");
+    if (!checks || !checks.length) { svg.innerHTML = ""; return; }
+    const pts = checks.filter(c => c.site && c.site.ok);
+    if (!pts.length) { svg.innerHTML = ""; return; }
+    const maxMs = Math.max(...pts.map(c => c.site.ms), 400);
+    const W = 600, H = 90, P = 6;
+    const step = W / Math.max(checks.length - 1, 1);
+    let path = "";
+    checks.forEach((c, i) => {
+      const x = i * step;
+      const ok = c.site && c.site.ok;
+      const y = ok ? H - P - (Math.min(c.site.ms, maxMs) / maxMs) * (H - 2 * P) : H - P;
+      path += (i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1);
+    });
+    // failure markers in red
+    let marks = "";
+    checks.forEach((c, i) => {
+      if (c.site && c.site.ok === false) {
+        marks += `<circle cx="${(i * step).toFixed(1)}" cy="${H - P}" r="3" fill="#ef4444"/>`;
+      }
+    });
+    svg.innerHTML =
+      `<path d="${path} ${path ? "L600,90 L0,90 Z" : ""}" fill="rgba(37,99,235,.14)" stroke="none"/>` +
+      `<path d="${path}" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round"/>` + marks;
+    $("sparkMeta").textContent = `حداکثر ${FA.format(Math.round(maxMs))} م‌ث`;
+  }
+
+  const COMPONENTS = [
+    { key: "site",     name: "سایت اصلی", sub: "linkresan.ir" },
+    { key: "en",      name: "نسخه انگلیسی", sub: "linkresan.ir/en" },
+    { key: "api",     name: "API و سرویس پشتیبان", sub: "api.linkresan.ir" },
+    { key: "redirect", name: "موتور ریدایرکت لینک‌ها", sub: "Redirect engine — 404 probe" },
+    { key: "iran",    name: "دسترسی از داخل ایران", sub: "۵ نقطه: تهران، اصفهان، شیراز" },
+  ];
+
+  function renderComponents(entry) {
+    const box = $("components");
+    box.innerHTML = "";
+    for (const comp of COMPONENTS) {
+      const data = entry ? entry[comp.key] : null;
+      const ok = data ? data.ok : null;
+      const cls = ok === true ? "ok" : ok === false ? "bad" : "warn";
+      const label = ok === true ? "فعال" : ok === false ? "قطع" : "در حال بررسی";
+      const pillCls = ok === true ? "up" : "down";
+      let extra = "";
+      if (data && data.ms) extra = FA.format(data.ms) + " م‌ث";
+      if (comp.key === "iran" && data && typeof data.okCount === "number") {
+        extra = FA.format(data.okCount) + "/" + FA.format(data.total || 5) + " نقطه";
+      }
+      if (comp.key === "redirect" && data) {
+        extra = data.ok ? "پاسخ صحیح 404" : "پاسخ " + FA.format(data.code);
+      }
+      box.insertAdjacentHTML("beforeend", `
+        <div class="component">
+          <span class="status-dot ${cls}"></span>
+          <div class="name"><b>${comp.name}</b><span>${comp.sub}</span></div>
+          <div class="meta">
+            ${extra ? `<span class="pill">${extra}</span>` : ""}
+            <span class="pill ${pillCls}">${label}</span>
+          </div>
+        </div>`);
+    }
+  }
+
+  function renderBanner(entry) {
+    const critical = ["site", "api", "redirect"];
+    const down = critical.filter(k => entry && entry[k] && entry[k].ok === false);
+    const iranDown = entry && entry.iran && entry.iran.okCount === 0;
+    const banner = $("banner");
+    if (!entry) return;
+    if (down.length === 0 && !iranDown) {
+      banner.className = "banner ok";
+      $("bannerTitle").textContent = "همه سرویس‌ها فعال هستند";
+      $("bannerText").textContent = "سایت، API و لینک‌ها از نقاط پایش سالم پاسخ می‌دهند.";
+    } else if (down.length >= 2 || down.includes("site")) {
+      banner.className = "banner bad";
+      $("bannerTitle").textContent = "اختلال در سرویس‌ها";
+      $("bannerText").textContent = "برخی سرویس‌ها پاسخ نمی‌دهند؛ جزئیات در رخدادهای پایین همین صفحه.";
+    } else {
+      banner.className = "banner partial";
+      $("bannerTitle").textContent = "اختلال جزئی";
+      $("bannerText").textContent = "یک بخش از سرویس پاسخ نمی‌دهد؛ جزئیات در رخدادهای پایین همین صفحه.";
+    }
+  }
+
+  async function loadIncidents() {
+    try {
+      const res = await fetch("https://api.github.com/repos/LinkResan/status/issues?labels=incident&state=all&per_page=12");
+      const issues = await res.json();
+      const box = $("incidents");
+      if (!Array.isArray(issues) || !issues.length) {
+        box.innerHTML = `<div class="none">در ۹۰ روز گذشته هیچ اختلالی ثبت نشده است. 🎉</div>`;
+        return;
+      }
+      box.innerHTML = "";
+      for (const issue of issues.slice(0, 12)) {
+        const body = (issue.body || "").split("\n").filter(l => l && !l.startsWith("_")).slice(0, 6).join("\n").replace(/[*#>]/g, "").replace(/^- /g, "• ");
+        box.insertAdjacentHTML("beforeend", `
+          <div class="incident">
+            <div class="head">
+              <b>${issue.title.replace(/[*#]/g, "")}</b>
+              <span class="badge ${issue.state === "open" ? "open" : "closed"}">${issue.state === "open" ? "در جریان" : "برطرف شد"}</span>
+              <time>${faDate(issue.created_at)}</time>
+            </div>
+            <p>${body}</p>
+          </div>`);
+      }
+    } catch {
+      $("incidents").innerHTML = `<div class="none">دریافت رخدادها ممکن نشد.</div>`;
+    }
+  }
+
+  async function load() {
+    try {
+      const res = await fetch("data/uptime.json?t=" + Date.now());
+      const data = await res.json();
+      window.__daily = data.daily || {};
+      const checks = data.checks || [];
+      const latest = checks[checks.length - 1];
+      renderComponents(latest);
+      renderBanner(latest);
+      renderSpark(checks);
+      $("lastCheck").textContent = latest ? faDate(latest.iso) : "—";
+      const now = Date.now();
+      const u = (days) => {
+        const pct = uptimePct(days);
+        return pct === null ? "—" : FA.format(Math.round(pct * 10) / 10) + "٪";
+      };
+      $("u24").textContent = u(1);
+      $("u7").textContent = u(7);
+      $("u30").textContent = u(30);
+      const recent = checks.filter(c => c.site && c.site.ok).slice(-12);
+      const avg = recent.length ? Math.round(recent.reduce((s, c) => s + c.site.ms, 0) / recent.length) : null;
+      $("avgMs").textContent = avg ? FA.format(avg) + " م‌ث" : "—";
+    } catch {
+      $("bannerTitle").textContent = "وضعیت نامشخص";
+      $("bannerText").textContent = "دریافت داده‌های پایش ممکن نشد.";
+      renderComponents(null);
+    }
+  }
+
+  await Promise.all([load(), loadIncidents()]);
+  setInterval(load, 120000);
+  let left = 120;
+  setInterval(() => {
+    left -= 1;
+    if (left <= 0) { left = 120; }
+    $("nextRefresh").textContent = "بروزرسانی بعدی تا " + FA.format(left) + " ثانیه";
+  }, 1000);
+})();
+</script>
+</body>
+</html>
