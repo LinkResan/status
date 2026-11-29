@@ -1,1 +1,1 @@
-{"checks": [], "daily": {}}
+{"checks":[{"t":1795938888,"iso":"2026-11-29T07:54:48Z","site":{"ok":true,"code":200,"ms":610},"en":{"ok":true,"code":200,"ms":440},"api":{"ok":false,"code":503,"ms":255},"redirect":{"ok":false,"code":503,"ms":536},"iran":{"ok":null,"code":0,"ms":0,"nodes":{},"error":"HTTP Error 403: Forbidden"}}],"daily":{"2026-11-29":{"n":1,"fails":1,"ms":610,"iran":{"n":0,"fails":0}}}}
