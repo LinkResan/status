@@ -213,6 +213,10 @@ def record_results(results):
     # API/redirect state stays visible in the component list + incidents)
     for key in ("site", "en", "api", "redirect", "links"):
         ok = entry[key].get("ok") is True
+        # setdefault: a day created before this component existed must not
+        # crash the tally (KeyError) when the new key first appears.
+        day_stats.setdefault(f"{key}_ok", 0)
+        day_stats.setdefault(f"{key}_fail", 0)
         day_stats[f"{key}_ok" if ok else f"{key}_fail"] += 1
     iran_ok = entry["iran"].get("okCount", 0) > 0
     day_stats["iran_ok" if iran_ok else "iran_fail"] += 1
