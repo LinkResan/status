@@ -135,6 +135,11 @@
     <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
   </div>
 
+  <h2 class="sec">وضعیت زنده <small>LIVE — نگهبان مستقل Cloudflare · هر ۵ دقیقه</small></h2>
+  <div class="components" id="live">
+    <div class="skel"></div><div class="skel"></div>
+  </div>
+
   <h2 class="sec">زمان پاسخ سایت <small>RESPONSE TIME — last 48h</small></h2>
   <div class="spark">
     <svg id="sparkSvg" viewBox="0 0 600 90" preserveAspectRatio="none"></svg>
@@ -145,7 +150,7 @@
   <div id="incidents"><div class="skel"></div></div>
 
   <footer class="site">
-    بررسی خودکار هر ۵ دقیقه از نقاط جهان و ۵ نقطه داخل ایران (اصفهان، شیراز، تهران)<br>
+    پایش هر ۵ دقیقه توسط نگهبان مستقل Cloudflare + ثبت تاریخچه در GitHub Actions (زمان‌بند گیت‌هاب گاهی با تأخیر اجرا می‌شود) · ۵ نقطه داخل ایران: تهران، اصفهان، شیراز<br>
     این صفحه روی GitHub Pages میزبانی می‌شود تا حتی در صورت قطعی خود سایت در دسترس بماند ·
     <a href="https://github.com/LinkResan/status" target="_blank" rel="noopener">GitHub</a> ·
     <a href="https://linkresan.ir/" target="_blank" rel="noopener">linkresan.ir</a>
@@ -213,7 +218,8 @@
     { key: "site",     name: "سایت اصلی", sub: "linkresan.ir" },
     { key: "en",      name: "نسخه انگلیسی", sub: "linkresan.ir/en" },
     { key: "api",     name: "API و سرویس پشتیبان", sub: "api.linkresan.ir" },
-    { key: "redirect", name: "موتور ریدایرکت لینک‌ها", sub: "Redirect engine — 404 probe" },
+    { key: "redirect", name: "مسیر ریدایرکت بک‌اند", sub: "Backend path — 404 probe" },
+    { key: "links",   name: "لینک‌های کوتاه (مسیر واقعی)", sub: "Real short link — 302 probe" },
     { key: "iran",    name: "دسترسی از داخل ایران", sub: "۵ نقطه: تهران، اصفهان، شیراز" },
   ];
 
@@ -234,6 +240,9 @@
       if (comp.key === "redirect" && data) {
         extra = data.ok ? "پاسخ صحیح 404" : "پاسخ " + FA.format(data.code);
       }
+      if (comp.key === "links" && data) {
+        extra = data.ok ? "پاسخ 302 از مسیر واقعی" : "پاسخ " + FA.format(data.code);
+      }
       box.insertAdjacentHTML("beforeend", `
         <div class="component">
           <span class="status-dot ${cls}"></span>
@@ -247,7 +256,7 @@
   }
 
   function renderBanner(entry) {
-    const critical = ["site", "api", "redirect"];
+    const critical = ["site", "api", "links"];
     const down = critical.filter(k => entry && entry[k] && entry[k].ok === false);
     const iranDown = entry && entry.iran && entry.iran.okCount === 0;
     const banner = $("banner");
@@ -323,8 +332,61 @@
     }
   }
 
-  await Promise.all([load(), loadIncidents()]);
+  const LIVE_LABELS = {
+    home: "سایت اصلی", "home-en": "نسخه انگلیسی",
+    api: "API — api.linkresan.ir", "api-render": "API — Render مستقیم",
+    redirect: "مسیر ریدایرکت بک‌اند", links: "لینک‌های کوتاه (مسیر واقعی)",
+  };
+
+  // Live view from the independent Cloudflare watchdog (5-min cadence).
+  // The GitHub-cron history above can lag by hours; this section and the
+  // 24h stat cards refresh from the watchdog's own SQLite rollups.
+  async function loadLive() {
+    const box = $("live");
+    try {
+      const res = await fetch("https://linkresan-watchdog.amotef.workers.dev/api/summary?t=" + Date.now());
+      const s = await res.json();
+      box.innerHTML = "";
+      for (const p of (s.probes || [])) {
+        const ok = p.seen ? p.ok : null;
+        const cls = ok === true ? "ok" : ok === false ? "bad" : "warn";
+        const label = ok === true ? "فعال" : ok === false ? "قطع" : "در انتظار";
+        const pillCls = ok === true ? "up" : "down";
+        let extra = "";
+        if (p.seen && p.ms != null) extra = FA.format(p.ms) + " م‌ث";
+        if (p.key === "links" && p.seen) {
+          extra = (p.ok ? "پاسخ 302 · " : "پاسخ " + FA.format(p.status) + " · ") + FA.format(p.ms) + " م‌ث";
+        }
+        box.insertAdjacentHTML("beforeend", `
+          <div class="component">
+            <span class="status-dot ${cls}"></span>
+            <div class="name"><b>${LIVE_LABELS[p.key] || p.label || p.key}</b><span>آخرین بررسی نگهبان: ${p.last_ts ? faDate(new Date(p.last_ts * 1000).toISOString()) : "—"}</span></div>
+            <div class="meta">
+              ${extra ? `<span class="pill">${extra}</span>` : ""}
+              <span class="pill ${pillCls}">${label}</span>
+            </div>
+          </div>`);
+      }
+      if (Array.isArray(s.probes)) {
+        const pct = (k) => {
+          const p = s.probes.find((q) => q.key === k);
+          return p && p.total24 ? (100 * p.up24 / p.total24) : null;
+        };
+        const homeU = pct("home"), apiU = pct("api");
+        if (homeU !== null) $("u24").textContent = FA.format(Math.round(homeU * 10) / 10) + "٪";
+        if (apiU !== null) $("u7").textContent = FA.format(Math.round(apiU * 10) / 10) + "٪";
+      }
+      if (s.last_run) $("lastCheck").textContent = faDate(new Date(s.last_run * 1000).toISOString()) + " (زنده)";
+    } catch {
+      box.innerHTML = `<div class="none" style="grid-column:1/-1">دریافت وضعیت زنده ممکن نشد — همان داده‌های ثبت‌شدهٔ بالا معتبر است.</div>`;
+    }
+  }
+
+  await load();
+  loadLive();
+  loadIncidents();
   setInterval(load, 120000);
+  setInterval(loadLive, 60000);
   let left = 120;
   setInterval(() => {
     left -= 1;
