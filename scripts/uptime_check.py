@@ -5,9 +5,12 @@ Checks (from the runner + Iranian vantage points via check-host.org):
   1. website      https://linkresan.ir/            → 200 + brand marker
   2. english      https://linkresan.ir/en          → 200
   3. api          https://linkresan-api.onrender.com/api/health → 200 JSON
-  4. redirect     https://linkresan.ir/<probe>     → 404 proves the redirect
-                  path + backend are alive (503 = backend down)
-  5. iran         check-host.org HTTP check from 5 Iranian nodes
+  4. redirect     https://linkresan.ir/<probe>     → 404 proves the backend
+                  redirect path is alive (503 = backend down)
+  5. links        https://linkresan.ir/<real-code>  → 302 proves the
+                  visitor-facing redirect path works (backend when up,
+                  edge cache while Render is suspended)
+  6. iran         check-host.org HTTP check from 5 Iranian nodes
 
 Records results into data/uptime.json (5-min detail for 48h) and
 data/uptime.json's "daily" map (per-day aggregates, 90 days), then opens /
@@ -36,6 +39,27 @@ def http_get(url, timeout=25):
         return False, error.code, int((time.time() - started) * 1000), error.read(64 * 1024) if error.fp else b""
     except Exception as error:  # timeout, DNS, connection reset
         return False, 0, int((time.time() - started) * 1000), str(error).encode()
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def http_get_manual(url, timeout=25):
+    """GET without following redirects (a 302 is a success signal here)."""
+    started = time.time()
+    opener = urllib.request.build_opener(_NoRedirect)
+    req = urllib.request.Request(url, headers={"User-Agent": "linkresan-status/1.0"})
+    try:
+        with opener.open(req, timeout=timeout) as response:
+            location = response.headers.get("Location", "")
+            return True, response.status, int((time.time() - started) * 1000), location
+    except urllib.error.HTTPError as error:
+        location = error.headers.get("Location", "") if error.headers else ""
+        return False, error.code, int((time.time() - started) * 1000), location
+    except Exception as error:
+        return False, 0, int((time.time() - started) * 1000), ""
 
 
 def api_json(url, data=None, headers=None, timeout=30):
@@ -77,6 +101,19 @@ def check_redirect_engine():
     # backend suspension showed up).
     ok, status, ms, body = http_get("https://linkresan.ir/linkresan-status-probe")
     return {"ok": status == 404, "code": status, "ms": ms}
+
+
+# A real, active short code (present in the edge link map) used to verify the
+# visitor-facing redirect path. 302 = healthy, whether served by the backend
+# (normal) or by the edge cache (while Render is suspended). If this link is
+# ever deleted, replace the code from the latest Edge Link Map Sync output.
+LIVE_LINK_PROBE_CODE = "MKGi9M"
+
+
+def check_short_links():
+    ok, status, ms, location = http_get_manual(f"https://linkresan.ir/{LIVE_LINK_PROBE_CODE}")
+    healthy = status >= 300 and status < 400 and bool(location)
+    return {"ok": healthy, "code": status, "ms": ms}
 
 
 IRAN_NODES = [
@@ -147,6 +184,7 @@ def record_results(results):
         "en": results["en"],
         "api": results["api"],
         "redirect": results["redirect"],
+        "links": results["links"],
         "iran": results["iran"],
     }
     path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "uptime.json")
@@ -166,13 +204,14 @@ def record_results(results):
         "en_ok": 0, "en_fail": 0,
         "api_ok": 0, "api_fail": 0,
         "redirect_ok": 0, "redirect_fail": 0,
+        "links_ok": 0, "links_fail": 0,
         "iran_ok": 0, "iran_fail": 0,
     }
     day_stats["n"] += 1
     day_stats["ms"] = (day_stats["ms"] * (day_stats["n"] - 1) + entry["site"]["ms"]) // day_stats["n"]
     # per-component daily tallies (the header cards show WEBSITE uptime; the
     # API/redirect state stays visible in the component list + incidents)
-    for key in ("site", "en", "api", "redirect"):
+    for key in ("site", "en", "api", "redirect", "links"):
         ok = entry[key].get("ok") is True
         day_stats[f"{key}_ok" if ok else f"{key}_fail"] += 1
     iran_ok = entry["iran"].get("okCount", 0) > 0
@@ -190,7 +229,7 @@ def record_results(results):
 
 def failed_components(entry):
     failed = []
-    labels = {"site": "Website (linkresan.ir)", "en": "English site (/en)", "api": "API (api.linkresan.ir)", "redirect": "Short-link redirect engine"}
+    labels = {"site": "Website (linkresan.ir)", "en": "English site (/en)", "api": "API (api.linkresan.ir)", "redirect": "Backend redirect path (404 probe)", "links": "Real short links (edge-served)"}
     for key, label in labels.items():
         if entry[key].get("ok") is False:
             failed.append(label)
@@ -223,6 +262,7 @@ def sync_incident_issue(entry):
                 f"- Website HTTP: {entry['site']['code']} in {entry['site']['ms']} ms",
                 f"- API health: {entry['api']['code']} in {entry['api']['ms']} ms",
                 f"- Redirect probe: HTTP {entry['redirect']['code']} (expect 404)",
+                f"- Real short link probe: HTTP {entry['links']['code']} (expect 302)",
                 f"- Iran nodes OK: {entry['iran'].get('okCount', 0)}/{entry['iran'].get('total', 5)}",
                 "",
                 "_This issue is managed automatically by the uptime checker and will be closed when all checks pass again._",
@@ -254,6 +294,7 @@ def main():
         "en": check_english(),
         "api": check_api(),
         "redirect": check_redirect_engine(),
+        "links": check_short_links(),
         "iran": check_iran(),
     }
     entry, path = record_results(results)
