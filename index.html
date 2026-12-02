@@ -90,6 +90,7 @@
   .none { color: var(--muted); font-size: 13px; background: var(--card2); border: 1px dashed var(--border); border-radius: 16px; padding: 18px; text-align: center; }
 
   footer.site { margin-top: 34px; color: var(--muted); font-size: 11.5px; text-align: center; line-height: 2; }
+  footer.site .version { color: var(--text); font-weight: 700; font-size: 12px; margin-bottom: 4px; letter-spacing: .2px; }
   footer.site a { color: var(--blue-soft); text-decoration: none; }
   .skel { height: 84px; border-radius: 16px; background: linear-gradient(90deg, var(--card2) 25%, #182145 50%, var(--card2) 75%); background-size: 200% 100%; animation: shine 1.4s infinite; border: 1px solid var(--border); }
   @keyframes shine { to { background-position: -200% 0 } }
@@ -140,6 +141,11 @@
     <div class="skel"></div><div class="skel"></div>
   </div>
 
+  <h2 class="sec">تست‌های اپ اندروید <small>APP TESTS — مسیرهای حیاتی اپ با حساب پایش اختصاصی · هر ۵ دقیقه</small></h2>
+  <div class="components" id="appTests">
+    <div class="skel"></div><div class="skel"></div>
+  </div>
+
   <h2 class="sec">زمان پاسخ سایت <small>RESPONSE TIME — last 48h</small></h2>
   <div class="spark">
     <svg id="sparkSvg" viewBox="0 0 600 90" preserveAspectRatio="none"></svg>
@@ -150,6 +156,7 @@
   <div id="incidents"><div class="skel"></div></div>
 
   <footer class="site">
+    <div class="version">داشبورد وضعیت نسخهٔ ۲.۱.۰ · منتشرشده: ۱۴۰۵/۰۹/۱۱ (۲۰۲۶-۱۲-۰۲)</div>
     پایش هر ۵ دقیقه توسط نگهبان مستقل Cloudflare + ثبت تاریخچه در GitHub Actions (زمان‌بند گیت‌هاب گاهی با تأخیر اجرا می‌شود) · ۵ نقطه داخل ایران: تهران، اصفهان، شیراز<br>
     این صفحه روی GitHub Pages میزبانی می‌شود تا حتی در صورت قطعی خود سایت در دسترس بماند ·
     <a href="https://github.com/LinkResan/status" target="_blank" rel="noopener">GitHub</a> ·
@@ -336,7 +343,19 @@
     home: "سایت اصلی", "home-en": "نسخه انگلیسی",
     api: "API — api.linkresan.ir", "api-render": "API — Render مستقیم",
     redirect: "مسیر ریدایرکت بک‌اند", links: "لینک‌های کوتاه (مسیر واقعی)",
+    "edge-cache": "کش لبهٔ ریدایرکت (پشتیبان)",
   };
+
+  const APP_LABELS = {
+    "app-login": "ورود کاربر (لاگین واقعی)",
+    "app-me": "پروفایل کاربر (/me)",
+    "app-links": "فهرست لینک‌های کاربر",
+    "app-create": "ساخت و حذف لینک (نوشتن)",
+    "app-analytics": "آمار کلیک",
+    "app-entitlements": "پلن و مجوزها",
+  };
+
+  const isAppProbe = (p) => p.group === "app" || (p.key || "").indexOf("app-") === 0;
 
   // Live view from the independent Cloudflare watchdog (5-min cadence).
   // The GitHub-cron history above can lag by hours; this section and the
@@ -348,6 +367,7 @@
       const s = await res.json();
       box.innerHTML = "";
       for (const p of (s.probes || [])) {
+        if (isAppProbe(p)) continue; // آزمون‌های اپ در بخش اختصاصی پایین‌تر رندر می‌شوند
         const ok = p.seen ? p.ok : null;
         const cls = ok === true ? "ok" : ok === false ? "bad" : "warn";
         const label = ok === true ? "فعال" : ok === false ? "قطع" : "در انتظار";
@@ -377,8 +397,38 @@
         if (apiU !== null) $("u7").textContent = FA.format(Math.round(apiU * 10) / 10) + "٪";
       }
       if (s.last_run) $("lastCheck").textContent = faDate(new Date(s.last_run * 1000).toISOString()) + " (زنده)";
+
+      // بخش اختصاصی اپ اندروید — مسیرهای حیاتی با حساب پایش نگهبان
+      const appBox = $("appTests");
+      const appList = (s.probes || []).filter(isAppProbe);
+      appBox.innerHTML = "";
+      if (!appList.length) {
+        appBox.innerHTML = `<div class="none">هنوز دادهٔ آزمون اپ از نگهبان دریافت نشده — چند دقیقه دیگر دوباره تلاش می‌شود.</div>`;
+      }
+      for (const p of appList) {
+        const ok = p.seen ? p.ok : null;
+        const cls = ok === true ? "ok" : ok === false ? "bad" : "warn";
+        const label = ok === true ? "فعال" : ok === false ? "قطع" : "در انتظار";
+        const pillCls = ok === true ? "up" : "down";
+        let extra = "";
+        if (p.seen && p.key === "app-login") extra = "ورود واقعی + توکن";
+        if (p.seen && p.key === "app-create") extra = "ساخت + حذف آزمونی";
+        if (p.seen && p.key === "app-me") extra = "تطبیق ایمیل حساب";
+        if (p.seen && p.ms != null && !extra) extra = FA.format(p.ms) + " م‌ث";
+        appBox.insertAdjacentHTML("beforeend", `
+          <div class="component">
+            <span class="status-dot ${cls}"></span>
+            <div class="name"><b>${APP_LABELS[p.key] || p.label || p.key}</b><span>آخرین آزمون نگهبان: ${p.last_ts ? faDate(new Date(p.last_ts * 1000).toISOString()) : "—"}</span></div>
+            <div class="meta">
+              ${extra ? `<span class="pill">${extra}</span>` : ""}
+              <span class="pill ${pillCls}">${label}</span>
+            </div>
+          </div>`);
+      }
     } catch {
       box.innerHTML = `<div class="none" style="grid-column:1/-1">دریافت وضعیت زنده ممکن نشد — همان داده‌های ثبت‌شدهٔ بالا معتبر است.</div>`;
+      const appBox = $("appTests");
+      if (appBox) appBox.innerHTML = `<div class="none">دریافت آزمون‌های اپ ممکن نشد.</div>`;
     }
   }
 
