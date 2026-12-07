@@ -1,0 +1,36 @@
+# LinkResan SEO / GEO / Backlink monitor — runs daily (2026-12-07).
+#
+# Founder request: the status dashboard must show the SEO/GEO keywords and
+# the backlinks being monitored. scripts/seo_check.py measures on-page SEO
+# health, GEO readiness (llms.txt, robots content-signals, sitemap, schema)
+# and verifies every monitored backlink (alive, actually linking to
+# linkresan.ir, anchor text, dofollow). Keyword positions come from Search
+# Console exports and are preserved between runs in data/seo.json.
+#
+# Directory sites (markaztamas, behtarino, tehranvibe, avval) answer GitHub
+# runners with 403/503 bot protection — those are classified "blocked" in
+# the data and shown on the dashboard as manual-verify, never as "dead".
+
+name: SEO Check
+
+on:
+  schedule:
+    - cron: "30 7 * * *" # 11:00 Asia/Tehran daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: seo-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout status repo
+        uses: actions/checkout@v4
+
+      - name: Run SEO / GEO / backlink checks
+        run: python3 scripts/seo_check.py --commit

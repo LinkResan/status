@@ -94,6 +94,41 @@
   footer.site a { color: var(--blue-soft); text-decoration: none; }
   .skel { height: 84px; border-radius: 16px; background: linear-gradient(90deg, var(--card2) 25%, #182145 50%, var(--card2) 75%); background-size: 200% 100%; animation: shine 1.4s infinite; border: 1px solid var(--border); }
   @keyframes shine { to { background-position: -200% 0 } }
+
+  /* ===== SEO / GEO / Backlinks (v2.2) ===== */
+  h3.subsec { font-size: 13.5px; font-weight: 800; color: var(--text); margin: 20px 0 10px; display: flex; align-items: center; gap: 8px; }
+  h3.subsec small { color: var(--muted); font-weight: 400; font-size: 10.5px; letter-spacing: .4px; }
+
+  .kwtable { background: var(--card2); border: 1px solid var(--border); border-radius: 16px; overflow-x: auto; }
+  .kwtable table { width: 100%; border-collapse: collapse; min-width: 620px; }
+  .kwtable th { text-align: right; color: var(--muted); font-size: 11px; font-weight: 700; padding: 12px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  .kwtable td { padding: 11px 14px; font-size: 12.5px; border-bottom: 1px solid rgba(35,47,82,.55); vertical-align: top; }
+  .kwtable tr:last-child td { border-bottom: none; }
+  .kwtable td.kw { font-weight: 700; color: var(--text); }
+  .kwtable td.note { color: var(--muted); font-size: 11.5px; line-height: 1.8; }
+  .kwtag { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .kwtag.brand { background: rgba(37,99,235,.16); color: #93b4fd; }
+  .kwtag.opportunity { background: rgba(245,158,11,.14); color: #fbbf24; }
+  .kwtag.fix-ctr { background: rgba(239,68,68,.13); color: #f87171; }
+  .kwtag.weak { background: rgba(147,160,194,.14); color: var(--muted); }
+  .rank { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; }
+  .rank .up { color: #4ade80; } .rank .down { color: #f87171; }
+
+  .geo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .geo-item { background: var(--card2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+  .geo-item b { display: block; font-size: 15px; font-weight: 800; margin-top: 3px; }
+  .geo-item span { color: var(--muted); font-size: 11px; }
+  .geo-item .ok { color: #4ade80; } .geo-item .bad { color: #f87171; }
+  .geo-item small { display: block; color: var(--muted); font-size: 10.5px; margin-top: 5px; line-height: 1.7; }
+
+  .bl-note { color: var(--muted); font-size: 11.5px; line-height: 1.9; }
+  .pill.await { background: rgba(245,158,11,.14); color: #fbbf24; }
+  .pill.manual { background: rgba(147,160,194,.14); color: var(--muted); }
+  .pill.dofollow { background: rgba(37,99,235,.16); color: #93b4fd; }
+  .pill.nofollow { background: rgba(147,160,194,.14); color: var(--muted); }
+
+  .seo-updated { color: var(--muted); font-size: 11px; margin: 6px 2px 0; }
+
   @media (max-width: 720px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
     .component .meta .pill { display: none; }
@@ -152,11 +187,37 @@
     <div class="caption"><span>۴۸ ساعت گذشته</span><span id="sparkMeta">—</span></div>
   </div>
 
+  <h2 class="sec">سئو، جئو و بک‌لینک‌ها <small>SEO / GEO / BACKLINKS — بررسی روزانهٔ خودکار</small></h2>
+
+  <div class="stats">
+    <div class="stat"><span>صفحات سالم سئو</span><b id="seoPagesOk">—</b><span class="sub" id="seoPagesSub">On-page SEO</span></div>
+    <div class="stat"><span>بک‌لینک تأییدشده</span><b id="seoLinksOk">—</b><span class="sub" id="seoLinksSub">لینک زنده به linkresan.ir</span></div>
+    <div class="stat"><span>کلیک‌های گوگل (۲۸ روز)</span><b id="seoClicks">—</b><span class="sub" id="seoPeriod">Search Console</span></div>
+    <div class="stat"><span>ایمپرشن گوگل (۲۸ روز)</span><b id="seoImpr">—</b><span class="sub" id="seoCtr">CTR کل</span></div>
+  </div>
+
+  <h3 class="subsec">کلمات کلیدی <small>KEYWORDS — آخرین اسنپ‌شات Search Console</small></h3>
+  <div class="kwtable" id="kwTable"><div class="skel" style="height:120px"></div></div>
+  <div class="seo-updated" id="kwUpdated"></div>
+
+  <h3 class="subsec">بک‌لینک‌های تحت پایش <small>BACKLINKS — برنامهٔ هفته ۱ + املاک خودمان</small></h3>
+  <div class="components" id="blList">
+    <div class="skel"></div><div class="skel"></div>
+  </div>
+
+  <h3 class="subsec">سلامت سئوی صفحات کلیدی <small>ON-PAGE SEO — عنوان، توضیحات، canonical، اسکیما</small></h3>
+  <div class="components" id="seoPages">
+    <div class="skel"></div><div class="skel"></div>
+  </div>
+
+  <h3 class="subsec">آمادگی جئو (موتورهای هوش مصنوعی) <small>GEO — llms.txt · robots · sitemap · schema</small></h3>
+  <div class="geo-grid" id="geoBox"></div>
+
   <h2 class="sec">رخدادها <small>INCIDENTS</small></h2>
   <div id="incidents"><div class="skel"></div></div>
 
   <footer class="site">
-    <div class="version">داشبورد وضعیت نسخهٔ ۲.۱.۰ · منتشرشده: ۱۴۰۵/۰۹/۱۱ (۲۰۲۶-۱۲-۰۲)</div>
+    <div class="version">داشبورد وضعیت نسخهٔ ۲.۲.۰ · منتشرشده: ۱۴۰۵/۰۹/۱۷ (۲۰۲۶-۱۲-۰۷)</div>
     پایش هر ۵ دقیقه توسط نگهبان مستقل Cloudflare + ثبت تاریخچه در GitHub Actions (زمان‌بند گیت‌هاب گاهی با تأخیر اجرا می‌شود) · ۵ نقطه داخل ایران: تهران، اصفهان، شیراز<br>
     این صفحه روی GitHub Pages میزبانی می‌شود تا حتی در صورت قطعی خود سایت در دسترس بماند ·
     <a href="https://github.com/LinkResan/status" target="_blank" rel="noopener">GitHub</a> ·
@@ -432,9 +493,141 @@
     }
   }
 
+  // ===== SEO / GEO / Backlinks (v2.2 — founder request 2026-12-07) =====
+  const KW_TYPE_FA = {
+    brand: ["برند", "brand"], opportunity: ["فرصت", "opportunity"],
+    "fix-ctr": ["نیاز به اصلاح CTR", "fix-ctr"], weak: ["ضعیف", "weak"],
+  };
+
+  async function loadSeo() {
+    try {
+      const res = await fetch("data/seo.json?t=" + Date.now());
+      const d = await res.json();
+      const snap = d.gsc_snapshot || {};
+
+      // stat cards
+      const pagesOk = (d.pages || []).filter(p => p.ok).length;
+      $("seoPagesOk").textContent = FA.format(pagesOk) + " / " + FA.format((d.pages || []).length);
+      $("seoPagesSub").textContent = pagesOk === (d.pages || []).length ? "همه سالم ✓" : "نیاز به بررسی";
+      const linksVerified = (d.backlinks || []).filter(b => b.linked).length;
+      const linksPending = (d.backlinks || []).filter(b => !b.linked).length;
+      $("seoLinksOk").textContent = FA.format(linksVerified);
+      $("seoLinksSub").textContent = "زنده · " + FA.format(linksPending) + " در صف/انتظار";
+      $("seoClicks").textContent = snap.clicks != null ? FA.format(snap.clicks) : "—";
+      $("seoImpr").textContent = snap.impressions != null ? FA.format(snap.impressions) : "—";
+      $("seoPeriod").textContent = snap.period_fa || "Search Console";
+      $("seoCtr").textContent = snap.ctr != null ? "CTR کل " + FA.format(snap.ctr) + "٪" : "CTR کل";
+
+      // keywords table
+      const kws = d.keywords || [];
+      const kt = $("kwTable");
+      if (!kws.length) {
+        kt.innerHTML = `<div class="none">هنوز دادهٔ کلمات کلیدی ثبت نشده — اسنپ‌شات Search Console در انتظار.</div>`;
+      } else {
+        kt.innerHTML = `<table>
+          <thead><tr>
+            <th>کلمه کلیدی</th><th>وضعیت</th><th>رتبه گوگل</th><th>کلیک</th><th>ایمپرشن</th><th>CTR</th><th>صفحه هدف / یادداشت</th>
+          </tr></thead>
+          <tbody>
+            ${kws.map(k => {
+              const [tfa] = KW_TYPE_FA[k.type] || ["", ""];
+              const pos = k.gsc_position ? "رتبه " + FA.format(k.gsc_position) : "—";
+              return `<tr>
+                <td class="kw">${k.keyword}</td>
+                <td><span class="kwtag ${k.type}">${tfa}</span></td>
+                <td>${pos}</td>
+                <td>${FA.format(k.clicks || 0)}</td>
+                <td>${FA.format(k.impressions || 0)}</td>
+                <td>${k.ctr != null ? FA.format(k.ctr) + "٪" : "—"}</td>
+                <td class="note"><b>${k.target || "—"}</b><br>${k.note || ""}</td>
+              </tr>`;
+            }).join("")}
+          </tbody></table>`;
+      }
+      $("kwUpdated").textContent = snap.period_fa
+        ? "اسنپ‌شات: " + snap.period_fa + " · " + (snap.insight || "")
+        : "";
+
+      // backlinks list
+      const blBox = $("blList");
+      blBox.innerHTML = "";
+      for (const b of d.backlinks || []) {
+        let cls = "warn", label = "", pills = "";
+        if (b.linked) {
+          cls = "ok";
+          pills += `<span class="pill dofollow">لینک زنده</span>`;
+          if (b.dofollow === true) pills += `<span class="pill dofollow">dofollow</span>`;
+          if (b.dofollow === false) pills += `<span class="pill nofollow">nofollow</span>`;
+          if (b.anchor) pills += `<span class="pill manual">«${b.anchor}»</span>`;
+        } else if (b.blocked) {
+          pills += `<span class="pill manual">ربات‌بلاک — بررسی دستی</span>`;
+          if (b.declared === "live") pills += `<span class="pill await">ثبت‌شده (تأیید دستی)</span>`;
+          else pills += `<span class="pill await">در انتظار ثبت</span>`;
+        } else if (b.declared === "live") {
+          cls = "bad";
+          pills += `<span class="pill down">لینک یافت نشد!</span>`;
+        } else {
+          pills += `<span class="pill await">در انتظار ثبت</span>`;
+        }
+        if (b.page_status) pills += `<span class="pill manual">HTTP ${FA.format(b.page_status)}</span>`;
+        blBox.insertAdjacentHTML("beforeend", `
+          <div class="component">
+            <span class="status-dot ${cls}"></span>
+            <div class="name"><b>${b.source}</b><span class="bl-note">${b.category || ""} · ${b.note || ""}</span></div>
+            <div class="meta">${pills}</div>
+          </div>`);
+      }
+
+      // on-page SEO health
+      const pgBox = $("seoPages");
+      pgBox.innerHTML = "";
+      for (const p of d.pages || []) {
+        const cls = p.ok ? "ok" : (p.status === 200 ? "warn" : "bad");
+        let issues = [];
+        if (p.status !== 200) issues.push("HTTP " + p.status);
+        if (p.title_len && (p.title_len < 10 || p.title_len > 70)) issues.push("طول عنوان " + FA.format(p.title_len));
+        if (p.desc_len && (p.desc_len < 50 || p.desc_len > 320)) issues.push("طول توضیحات " + FA.format(p.desc_len));
+        if (!p.canonical) issues.push("بدون canonical");
+        if (!p.og) issues.push("بدون OG");
+        if (p.jsonld === 0) issues.push("بدون اسکیما");
+        if (p.h1 === 0) issues.push("بدون H1");
+        if (p.noindex) issues.push("noindex!");
+        const pill = p.ok
+          ? `<span class="pill up">سالم</span>`
+          : `<span class="pill down">${issues.join(" · ") || "بررسی شود"}</span>`;
+        pgBox.insertAdjacentHTML("beforeend", `
+          <div class="component">
+            <span class="status-dot ${cls}"></span>
+            <div class="name"><b>${p.name}</b><span>${p.url.replace("https://linkresan.ir", "")} · عنوان ${FA.format(p.title_len || 0)} نویسه · ${FA.format(p.jsonld || 0)} اسکیما</span></div>
+            <div class="meta">${p.ttfb_ms ? `<span class="pill">${FA.format(p.ttfb_ms)} م‌ث</span>` : ""}${pill}</div>
+          </div>`);
+      }
+
+      // GEO readiness
+      const geo = d.geo || {};
+      $("geoBox").innerHTML = `
+        <div class="geo-item"><span>llms.txt</span><b class="${geo.llms_txt ? "ok" : "bad"}">${geo.llms_txt ? "موجود ✓" : "ناموجود"}</b><small>راهنمای سایت برای موتورهای هوش مصنوعی</small></div>
+        <div class="geo-item"><span>سیگنال‌های robots.txt</span><b class="${geo.robots_signals ? "ok" : "bad"}">${geo.robots_signals ? "کامل ✓" : "ناقص"}</b><small>content-signals برای ai-input و ai-train</small></div>
+        <div class="geo-item"><span>آدرس‌های sitemap</span><b>${geo.sitemap_urls ? FA.format(geo.sitemap_urls) : "—"}</b><small>صفحات فهرست‌شده در نقشه سایت</small></div>
+        <div class="geo-item"><span>انواع اسکیمای صفحه اصلی</span><b>${(geo.schema_types || []).length ? FA.format((geo.schema_types || []).length) : "—"}</b><small>${(geo.schema_types || []).join(" · ")}</small></div>`;
+
+      if (d.checked_at) {
+        const el = document.createElement("div");
+        el.className = "seo-updated";
+        el.textContent = "آخرین بررسی سئو/بک‌لینک: " + faDate(d.checked_at);
+        $("geoBox").after(el);
+      }
+    } catch {
+      $("kwTable").innerHTML = `<div class="none">دریافت دادهٔ سئو ممکن نشد.</div>`;
+      $("blList").innerHTML = `<div class="none">دریافت بک‌لینک‌ها ممکن نشد.</div>`;
+      $("seoPages").innerHTML = `<div class="none">دریافت سلامت صفحات ممکن نشد.</div>`;
+    }
+  }
+
   await load();
   loadLive();
   loadIncidents();
+  loadSeo();
   setInterval(load, 120000);
   setInterval(loadLive, 60000);
   let left = 120;
