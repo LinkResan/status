@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-07T06:04:26Z",
+  "checked_at": "2026-12-12T05:53:13Z",
   "pages": [
     {
       "key": "home",
       "name": "صفحه اصلی",
       "url": "https://linkresan.ir/",
       "status": 200,
-      "ttfb_ms": 1235,
+      "ttfb_ms": 658,
       "title": "لینک رسان | کوتاه کننده لینک رایگان، تحلیل کلیک و QR",
       "title_len": 52,
       "desc_len": 212,
@@ -22,7 +22,7 @@
       "name": "نسخه انگلیسی",
       "url": "https://linkresan.ir/en",
       "status": 200,
-      "ttfb_ms": 835,
+      "ttfb_ms": 421,
       "title": "LinkResan | Free URL Shortener, Click Analytics &amp; QR Codes",
       "title_len": 62,
       "desc_len": 194,
@@ -38,7 +38,7 @@
       "name": "قیمت‌گذاری",
       "url": "https://linkresan.ir/pricing",
       "status": 200,
-      "ttfb_ms": 166,
+      "ttfb_ms": 539,
       "title": "پلن‌ها و قیمت‌ها | لینک رسان",
       "title_len": 28,
       "desc_len": 122,
@@ -54,7 +54,7 @@
       "name": "محصول کوتاه‌کننده",
       "url": "https://linkresan.ir/products/shortener",
       "status": 200,
-      "ttfb_ms": 621,
+      "ttfb_ms": 101,
       "title": "کوتاه‌کننده لینک حرفه‌ای | لینک‌رسان | لینک رسان",
       "title_len": 48,
       "desc_len": 150,
@@ -70,10 +70,10 @@
       "name": "ساخت انبوه",
       "url": "https://linkresan.ir/products/bulk",
       "status": 200,
-      "ttfb_ms": 226,
+      "ttfb_ms": 108,
       "title": "ساخت انبوه لینک؛ از یک لینک، خروجی انبوه | لینک‌رسان | لینک رسان",
       "title_len": 64,
-      "desc_len": 205,
+      "desc_len": 192,
       "canonical": true,
       "og": true,
       "jsonld": 4,
@@ -86,7 +86,7 @@
       "name": "تحلیل حرفه‌ای",
       "url": "https://linkresan.ir/products/advanced-analytics",
       "status": 200,
-      "ttfb_ms": 151,
+      "ttfb_ms": 103,
       "title": "تحلیل حرفه‌ای لینک | لینک‌رسان | لینک رسان",
       "title_len": 42,
       "desc_len": 159,
@@ -102,7 +102,7 @@
       "name": "لینک هوشمند",
       "url": "https://linkresan.ir/products/smart-link",
       "status": 200,
-      "ttfb_ms": 550,
+      "ttfb_ms": 840,
       "title": "لینک هوشمند و مسیریابی هوشمند | لینک‌رسان | لینک رسان",
       "title_len": 53,
       "desc_len": 156,
@@ -118,7 +118,7 @@
       "name": "دانش‌نامه",
       "url": "https://linkresan.ir/knowledge",
       "status": 200,
-      "ttfb_ms": 1000,
+      "ttfb_ms": 89,
       "title": "پایگاه دانش کوتاه کننده لینک، UTM و آنالیز کمپین | لینک رسان",
       "title_len": 60,
       "desc_len": 147,
@@ -134,7 +134,7 @@
       "name": "مقایسه رقبا",
       "url": "https://linkresan.ir/compare",
       "status": 200,
-      "ttfb_ms": 1027,
+      "ttfb_ms": 547,
       "title": "لینک رسان | کوتاه کننده لینک رایگان، تحلیل کلیک و QR",
       "title_len": 52,
       "desc_len": 212,
@@ -150,7 +150,7 @@
       "name": "سوالات متداول",
       "url": "https://linkresan.ir/faq",
       "status": 200,
-      "ttfb_ms": 154,
+      "ttfb_ms": 93,
       "title": "سوالات متداول کوتاه کننده لینک | لینک رسان (LinkResan) | لینک رسان",
       "title_len": 66,
       "desc_len": 175,
@@ -165,7 +165,7 @@
   "geo": {
     "llms_txt": true,
     "robots_signals": true,
-    "sitemap_urls": 81,
+    "sitemap_urls": 83,
     "schema_types": [
       "EntryPoint",
       "ImageObject",
@@ -190,7 +190,7 @@
       "anchor": "https://linkresan.ir",
       "dofollow": false,
       "blocked": false,
-      "last_checked": "2026-12-07T06:04:06Z"
+      "last_checked": "2026-12-12T05:53:05Z"
     },
     {
       "key": "github-main",
@@ -204,7 +204,7 @@
       "anchor": "linkresan.ir",
       "dofollow": false,
       "blocked": false,
-      "last_checked": "2026-12-07T06:04:07Z"
+      "last_checked": "2026-12-12T05:53:06Z"
     },
     {
       "key": "markaztamas",
@@ -213,12 +213,12 @@
       "phase": "week1",
       "note": "ثبت شده؛ در انتظار claim و اصلاح اینستاگرام به @linkresan",
       "declared": "live",
-      "page_status": 403,
+      "page_status": 200,
       "linked": false,
       "anchor": null,
       "dofollow": null,
-      "blocked": true,
-      "last_checked": "2026-12-07T06:04:08Z"
+      "blocked": false,
+      "last_checked": "2026-12-12T05:53:08Z"
     },
     {
       "key": "behtarino",
@@ -227,12 +227,12 @@
       "phase": "week1",
       "note": "در انتظار ثبت (فقط نام کسب‌وکار لازم است)",
       "declared": "pending",
-      "page_status": 403,
+      "page_status": 200,
       "linked": false,
       "anchor": null,
       "dofollow": null,
-      "blocked": true,
-      "last_checked": "2026-12-07T06:04:09Z"
+      "blocked": false,
+      "last_checked": "2026-12-12T05:53:09Z"
     },
     {
       "key": "tehranvibe",
@@ -241,12 +241,12 @@
       "phase": "week1",
       "note": "در انتظار ثبت با رویکرد «سرویس آنلاین فعال در تهران»",
       "declared": "pending",
-      "page_status": 403,
+      "page_status": 200,
       "linked": false,
       "anchor": null,
       "dofollow": null,
-      "blocked": true,
-      "last_checked": "2026-12-07T06:04:10Z"
+      "blocked": false,
+      "last_checked": "2026-12-12T05:53:11Z"
     },
     {
       "key": "avval",
@@ -255,12 +255,12 @@
       "phase": "week1",
       "note": "در انتظار ثبت؛ فرم چند مرحله‌ای",
       "declared": "pending",
-      "page_status": 504,
+      "page_status": 200,
       "linked": false,
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-07T06:04:26Z"
+      "last_checked": "2026-12-12T05:53:13Z"
     }
   ],
   "keywords": [
