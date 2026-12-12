@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-12T05:53:13Z",
+  "checked_at": "2026-12-12T23:16:10Z",
   "pages": [
     {
       "key": "home",
       "name": "صفحه اصلی",
       "url": "https://linkresan.ir/",
       "status": 200,
-      "ttfb_ms": 658,
+      "ttfb_ms": 1237,
       "title": "لینک رسان | کوتاه کننده لینک رایگان، تحلیل کلیک و QR",
       "title_len": 52,
       "desc_len": 212,
@@ -22,7 +22,7 @@
       "name": "نسخه انگلیسی",
       "url": "https://linkresan.ir/en",
       "status": 200,
-      "ttfb_ms": 421,
+      "ttfb_ms": 879,
       "title": "LinkResan | Free URL Shortener, Click Analytics &amp; QR Codes",
       "title_len": 62,
       "desc_len": 194,
@@ -38,7 +38,7 @@
       "name": "قیمت‌گذاری",
       "url": "https://linkresan.ir/pricing",
       "status": 200,
-      "ttfb_ms": 539,
+      "ttfb_ms": 588,
       "title": "پلن‌ها و قیمت‌ها | لینک رسان",
       "title_len": 28,
       "desc_len": 122,
@@ -54,10 +54,10 @@
       "name": "محصول کوتاه‌کننده",
       "url": "https://linkresan.ir/products/shortener",
       "status": 200,
-      "ttfb_ms": 101,
-      "title": "کوتاه‌کننده لینک حرفه‌ای | لینک‌رسان | لینک رسان",
-      "title_len": 48,
-      "desc_len": 150,
+      "ttfb_ms": 525,
+      "title": "کوتاه‌کننده لینک رایگان با اسلاگ دلخواه | لینک‌رسان | لینک رسان",
+      "title_len": 63,
+      "desc_len": 190,
       "canonical": true,
       "og": true,
       "jsonld": 4,
@@ -70,7 +70,7 @@
       "name": "ساخت انبوه",
       "url": "https://linkresan.ir/products/bulk",
       "status": 200,
-      "ttfb_ms": 108,
+      "ttfb_ms": 1028,
       "title": "ساخت انبوه لینک؛ از یک لینک، خروجی انبوه | لینک‌رسان | لینک رسان",
       "title_len": 64,
       "desc_len": 192,
@@ -86,7 +86,7 @@
       "name": "تحلیل حرفه‌ای",
       "url": "https://linkresan.ir/products/advanced-analytics",
       "status": 200,
-      "ttfb_ms": 103,
+      "ttfb_ms": 847,
       "title": "تحلیل حرفه‌ای لینک | لینک‌رسان | لینک رسان",
       "title_len": 42,
       "desc_len": 159,
@@ -102,7 +102,7 @@
       "name": "لینک هوشمند",
       "url": "https://linkresan.ir/products/smart-link",
       "status": 200,
-      "ttfb_ms": 840,
+      "ttfb_ms": 584,
       "title": "لینک هوشمند و مسیریابی هوشمند | لینک‌رسان | لینک رسان",
       "title_len": 53,
       "desc_len": 156,
@@ -118,7 +118,7 @@
       "name": "دانش‌نامه",
       "url": "https://linkresan.ir/knowledge",
       "status": 200,
-      "ttfb_ms": 89,
+      "ttfb_ms": 96,
       "title": "پایگاه دانش کوتاه کننده لینک، UTM و آنالیز کمپین | لینک رسان",
       "title_len": 60,
       "desc_len": 147,
@@ -134,7 +134,7 @@
       "name": "مقایسه رقبا",
       "url": "https://linkresan.ir/compare",
       "status": 200,
-      "ttfb_ms": 547,
+      "ttfb_ms": 1055,
       "title": "لینک رسان | کوتاه کننده لینک رایگان، تحلیل کلیک و QR",
       "title_len": 52,
       "desc_len": 212,
@@ -150,7 +150,7 @@
       "name": "سوالات متداول",
       "url": "https://linkresan.ir/faq",
       "status": 200,
-      "ttfb_ms": 93,
+      "ttfb_ms": 78,
       "title": "سوالات متداول کوتاه کننده لینک | لینک رسان (LinkResan) | لینک رسان",
       "title_len": 66,
       "desc_len": 175,
@@ -165,7 +165,7 @@
   "geo": {
     "llms_txt": true,
     "robots_signals": true,
-    "sitemap_urls": 83,
+    "sitemap_urls": 85,
     "schema_types": [
       "EntryPoint",
       "ImageObject",
@@ -190,7 +190,7 @@
       "anchor": "https://linkresan.ir",
       "dofollow": false,
       "blocked": false,
-      "last_checked": "2026-12-12T05:53:05Z"
+      "last_checked": "2026-12-12T23:16:03Z"
     },
     {
       "key": "github-main",
@@ -204,7 +204,7 @@
       "anchor": "linkresan.ir",
       "dofollow": false,
       "blocked": false,
-      "last_checked": "2026-12-12T05:53:06Z"
+      "last_checked": "2026-12-12T23:16:04Z"
     },
     {
       "key": "markaztamas",
@@ -218,7 +218,7 @@
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-12T05:53:08Z"
+      "last_checked": "2026-12-12T23:16:06Z"
     },
     {
       "key": "behtarino",
@@ -232,7 +232,7 @@
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-12T05:53:09Z"
+      "last_checked": "2026-12-12T23:16:07Z"
     },
     {
       "key": "tehranvibe",
@@ -246,7 +246,7 @@
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-12T05:53:11Z"
+      "last_checked": "2026-12-12T23:16:08Z"
     },
     {
       "key": "avval",
@@ -260,7 +260,7 @@
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-12T05:53:13Z"
+      "last_checked": "2026-12-12T23:16:10Z"
     }
   ],
   "keywords": [
