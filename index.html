@@ -421,10 +421,13 @@
   // Live view from the independent Cloudflare watchdog (5-min cadence).
   // The GitHub-cron history above can lag by hours; this section and the
   // 24h stat cards refresh from the watchdog's own SQLite rollups.
+  // Polling every 300s (the watchdog only runs checks every 5 minutes) and
+  // no cache-buster — the response is served with Cache-Control so repeat
+  // visits hit the browser cache (rows_read quota fix, 2026-12-13).
   async function loadLive() {
     const box = $("live");
     try {
-      const res = await fetch("https://linkresan-watchdog.amotef.workers.dev/api/summary?t=" + Date.now());
+      const res = await fetch("https://linkresan-watchdog.amotef.workers.dev/api/summary");
       const s = await res.json();
       box.innerHTML = "";
       for (const p of (s.probes || [])) {
@@ -629,7 +632,10 @@
   loadIncidents();
   loadSeo();
   setInterval(load, 120000);
-  setInterval(loadLive, 60000);
+  // نگهبان هر ۵ دقیقه چک می‌کند — تازه‌تر از اینها فقط جواب تکراری است
+  // (و قبلاً هر ۶۰ ثانیه بود که سهمیه‌ی rows_read روزانهٔ Cloudflare را
+  // می‌سوزاند؛ اصلاح 2026-12-13).
+  setInterval(loadLive, 300000);
   let left = 120;
   setInterval(() => {
     left -= 1;
