@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-24T14:58:41Z",
+  "checked_at": "2026-12-25T14:58:09Z",
   "pages": [
     {
       "key": "home",
       "name": "صفحه اصلی",
       "url": "https://linkresan.ir/",
       "status": 200,
-      "ttfb_ms": 717,
+      "ttfb_ms": 579,
       "title": "لینک رسان | کوتاه کننده لینک رایگان، تحلیل کلیک و QR",
       "title_len": 52,
       "desc_len": 212,
@@ -22,7 +22,7 @@
       "name": "نسخه انگلیسی",
       "url": "https://linkresan.ir/en",
       "status": 200,
-      "ttfb_ms": 748,
+      "ttfb_ms": 105,
       "title": "LinkResan | Free URL Shortener, Click Analytics &amp; QR Codes",
       "title_len": 62,
       "desc_len": 194,
@@ -38,7 +38,7 @@
       "name": "قیمت‌گذاری",
       "url": "https://linkresan.ir/pricing",
       "status": 200,
-      "ttfb_ms": 161,
+      "ttfb_ms": 82,
       "title": "پلن‌ها و قیمت‌ها | لینک رسان",
       "title_len": 28,
       "desc_len": 122,
@@ -54,7 +54,7 @@
       "name": "محصول کوتاه‌کننده",
       "url": "https://linkresan.ir/products/shortener",
       "status": 200,
-      "ttfb_ms": 156,
+      "ttfb_ms": 687,
       "title": "کوتاه‌کننده لینک رایگان با اسلاگ دلخواه | لینک‌رسان | لینک رسان",
       "title_len": 63,
       "desc_len": 190,
@@ -70,7 +70,7 @@
       "name": "ساخت انبوه",
       "url": "https://linkresan.ir/products/bulk",
       "status": 200,
-      "ttfb_ms": 144,
+      "ttfb_ms": 516,
       "title": "ساخت انبوه لینک؛ از یک لینک، خروجی انبوه | لینک‌رسان | لینک رسان",
       "title_len": 64,
       "desc_len": 192,
@@ -86,7 +86,7 @@
       "name": "تحلیل حرفه‌ای",
       "url": "https://linkresan.ir/products/advanced-analytics",
       "status": 200,
-      "ttfb_ms": 134,
+      "ttfb_ms": 523,
       "title": "تحلیل حرفه‌ای لینک | لینک‌رسان | لینک رسان",
       "title_len": 42,
       "desc_len": 159,
@@ -118,7 +118,7 @@
       "name": "دانش‌نامه",
       "url": "https://linkresan.ir/knowledge",
       "status": 200,
-      "ttfb_ms": 131,
+      "ttfb_ms": 817,
       "title": "پایگاه دانش کوتاه کننده لینک، UTM و آنالیز کمپین | لینک رسان",
       "title_len": 60,
       "desc_len": 147,
@@ -150,7 +150,7 @@
       "name": "سوالات متداول",
       "url": "https://linkresan.ir/faq",
       "status": 200,
-      "ttfb_ms": 109,
+      "ttfb_ms": 74,
       "title": "سوالات متداول کوتاه کننده لینک | لینک رسان (LinkResan) | لینک رسان",
       "title_len": 66,
       "desc_len": 175,
@@ -165,7 +165,7 @@
   "geo": {
     "llms_txt": true,
     "robots_signals": true,
-    "sitemap_urls": 104,
+    "sitemap_urls": 106,
     "schema_types": [
       "EntryPoint",
       "ImageObject",
@@ -190,7 +190,7 @@
       "anchor": "https://linkresan.ir",
       "dofollow": false,
       "blocked": false,
-      "last_checked": "2026-12-24T14:58:22Z"
+      "last_checked": "2026-12-25T14:57:53Z"
     },
     {
       "key": "github-main",
@@ -204,7 +204,7 @@
       "anchor": "linkresan.ir",
       "dofollow": false,
       "blocked": false,
-      "last_checked": "2026-12-24T14:58:23Z"
+      "last_checked": "2026-12-25T14:57:54Z"
     },
     {
       "key": "markaztamas",
@@ -218,7 +218,7 @@
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-24T14:58:34Z"
+      "last_checked": "2026-12-25T14:58:04Z"
     },
     {
       "key": "behtarino",
@@ -232,7 +232,7 @@
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-24T14:58:36Z"
+      "last_checked": "2026-12-25T14:58:06Z"
     },
     {
       "key": "tehranvibe",
@@ -246,7 +246,7 @@
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-24T14:58:39Z"
+      "last_checked": "2026-12-25T14:58:08Z"
     },
     {
       "key": "avval",
@@ -260,7 +260,7 @@
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-24T14:58:41Z"
+      "last_checked": "2026-12-25T14:58:09Z"
     }
   ],
   "keywords": [
