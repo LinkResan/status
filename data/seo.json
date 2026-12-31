@@ -1,12 +1,12 @@
 {
-  "checked_at": "2026-12-30T15:22:43Z",
+  "checked_at": "2026-12-31T15:32:55Z",
   "pages": [
     {
       "key": "home",
       "name": "صفحه اصلی",
       "url": "https://linkresan.ir/",
       "status": 200,
-      "ttfb_ms": 742,
+      "ttfb_ms": 720,
       "title": "لینک رسان | کوتاه کننده لینک رایگان، تحلیل کلیک و QR",
       "title_len": 52,
       "desc_len": 212,
@@ -22,7 +22,7 @@
       "name": "نسخه انگلیسی",
       "url": "https://linkresan.ir/en",
       "status": 200,
-      "ttfb_ms": 92,
+      "ttfb_ms": 494,
       "title": "LinkResan | Free URL Shortener, Click Analytics &amp; QR Codes",
       "title_len": 62,
       "desc_len": 194,
@@ -38,7 +38,7 @@
       "name": "قیمت‌گذاری",
       "url": "https://linkresan.ir/pricing",
       "status": 200,
-      "ttfb_ms": 859,
+      "ttfb_ms": 167,
       "title": "پلن‌ها و قیمت‌ها | لینک رسان",
       "title_len": 28,
       "desc_len": 122,
@@ -54,7 +54,7 @@
       "name": "محصول کوتاه‌کننده",
       "url": "https://linkresan.ir/products/shortener",
       "status": 200,
-      "ttfb_ms": 609,
+      "ttfb_ms": 498,
       "title": "کوتاه‌کننده لینک رایگان با اسلاگ دلخواه | لینک‌رسان | لینک رسان",
       "title_len": 63,
       "desc_len": 190,
@@ -70,7 +70,7 @@
       "name": "ساخت انبوه",
       "url": "https://linkresan.ir/products/bulk",
       "status": 200,
-      "ttfb_ms": 549,
+      "ttfb_ms": 522,
       "title": "ساخت انبوه لینک؛ از یک لینک، خروجی انبوه | لینک‌رسان | لینک رسان",
       "title_len": 64,
       "desc_len": 192,
@@ -102,7 +102,7 @@
       "name": "لینک هوشمند",
       "url": "https://linkresan.ir/products/smart-link",
       "status": 200,
-      "ttfb_ms": 118,
+      "ttfb_ms": 1069,
       "title": "لینک هوشمند و مسیریابی هوشمند | لینک‌رسان | لینک رسان",
       "title_len": 53,
       "desc_len": 156,
@@ -118,7 +118,7 @@
       "name": "دانش‌نامه",
       "url": "https://linkresan.ir/knowledge",
       "status": 200,
-      "ttfb_ms": 553,
+      "ttfb_ms": 534,
       "title": "پایگاه دانش کوتاه کننده لینک، UTM و آنالیز کمپین | لینک رسان",
       "title_len": 60,
       "desc_len": 147,
@@ -134,7 +134,7 @@
       "name": "مقایسه رقبا",
       "url": "https://linkresan.ir/compare",
       "status": 200,
-      "ttfb_ms": 1336,
+      "ttfb_ms": 204,
       "title": "لینک رسان | کوتاه کننده لینک رایگان، تحلیل کلیک و QR",
       "title_len": 52,
       "desc_len": 212,
@@ -150,7 +150,7 @@
       "name": "سوالات متداول",
       "url": "https://linkresan.ir/faq",
       "status": 200,
-      "ttfb_ms": 589,
+      "ttfb_ms": 599,
       "title": "سوالات متداول کوتاه کننده لینک | لینک رسان (LinkResan) | لینک رسان",
       "title_len": 66,
       "desc_len": 175,
@@ -190,7 +190,7 @@
       "anchor": "https://linkresan.ir",
       "dofollow": false,
       "blocked": false,
-      "last_checked": "2026-12-30T15:22:35Z"
+      "last_checked": "2026-12-31T15:32:46Z"
     },
     {
       "key": "github-main",
@@ -204,7 +204,7 @@
       "anchor": "linkresan.ir",
       "dofollow": false,
       "blocked": false,
-      "last_checked": "2026-12-30T15:22:35Z"
+      "last_checked": "2026-12-31T15:32:47Z"
     },
     {
       "key": "markaztamas",
@@ -218,7 +218,7 @@
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-30T15:22:37Z"
+      "last_checked": "2026-12-31T15:32:50Z"
     },
     {
       "key": "behtarino",
@@ -232,7 +232,7 @@
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-30T15:22:39Z"
+      "last_checked": "2026-12-31T15:32:51Z"
     },
     {
       "key": "tehranvibe",
@@ -246,7 +246,7 @@
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-30T15:22:41Z"
+      "last_checked": "2026-12-31T15:32:53Z"
     },
     {
       "key": "avval",
@@ -260,7 +260,7 @@
       "anchor": null,
       "dofollow": null,
       "blocked": false,
-      "last_checked": "2026-12-30T15:22:43Z"
+      "last_checked": "2026-12-31T15:32:55Z"
     }
   ],
   "keywords": [
